@@ -1,0 +1,12 @@
+# Apache 2.4 (XAMPP / most shared hosts)
+Options -Indexes
+
+# Never serve source-control, docs, SQL dumps, logs or env files
+<FilesMatch "(^\.|\.(sql|md|log|env|sample\.php|bak)$)">
+    Require all denied
+</FilesMatch>
+
+# Hide PHP version
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+</IfModule>
